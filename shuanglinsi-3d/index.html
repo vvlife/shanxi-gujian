@@ -1437,12 +1437,10 @@ function toggleExplode() {
       weito.position.lerpVectors(startPos, endPos, t);
       if (progress < 1) requestAnimationFrame(animate);
     };
-    animate();
-
-// 暴露场景到 window，供 theme.js 白天模式访问
-window.scene = scene;
+    window.scene = scene;
 window.camera = camera;
 window.renderer = renderer;
+animate();
 
   }
 }
