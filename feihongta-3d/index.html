@@ -961,7 +961,7 @@ function buildTowerBody() {
         const px = Math.cos(angle) * (radius + 0.15);
         const pz = Math.sin(angle) * (radius + 0.15);
         const pillarGeo = new THREE.CylinderGeometry(0.18, 0.18, height + 0.5, 8);
-        const pillarMat = matLiuliRed = new THREE.MeshStandardMaterial({ color: 0x8a2a20, roughness: 0.4, metalness: 0.2, emissive: 0x2a0a08, emissiveIntensity: 0.06 });
+        const pillarMat = new THREE.MeshStandardMaterial({ color: 0x8a2a20, roughness: 0.4, metalness: 0.2, emissive: 0x2a0a08, emissiveIntensity: 0.06 });
         const pillar = new THREE.Mesh(pillarGeo, pillarMat);
         pillar.position.set(px, currentY + height / 2 + 0.25, pz);
         pillar.castShadow = true;
