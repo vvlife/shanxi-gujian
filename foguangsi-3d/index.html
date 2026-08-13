@@ -758,7 +758,8 @@ function init() {
     document.getElementById('loader').classList.add('hidden');
   }, 600);
   
-  window.scene = scene;
+  window.THREE = THREE;
+window.scene = scene;
 window.camera = camera;
 window.renderer = renderer;
 animate();
