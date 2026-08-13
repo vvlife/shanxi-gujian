@@ -359,7 +359,7 @@
 
   function patchThreeScene() {
     if (typeof THREE === 'undefined') return;
-    // 直接引用全局 scene（const 声明在顶层 script 中仍可跨 script 访问）
+    // 通过 window.scene 访问（module 脚本已暴露）
     var sc = null;
     try { sc = typeof scene !== 'undefined' ? scene : null; } catch(e) {}
     if (!sc && typeof window !== 'undefined') {
@@ -368,6 +368,30 @@
     if (!sc || !sc.isScene) return;
 
     var isDay = document.documentElement.getAttribute('data-theme') === 'day';
+
+    // ===== 白天模式：增强灯光强度 =====
+    if (isDay) {
+      if (!sc._origLights) {
+        sc._origLights = [];
+        sc.traverse(function (o) {
+          if (o.isLight) {
+            sc._origLights.push({ light: o, intensity: o.intensity });
+            // 白天提亮灯光（不同类型不同倍率）
+            var boost = 1.8;
+            if (o.isAmbientLight) boost = 2.5;
+            else if (o.isHemisphereLight) boost = 2.2;
+            o.intensity = o.intensity * boost;
+          }
+        });
+      }
+    } else {
+      if (sc._origLights) {
+        sc._origLights.forEach(function (item) {
+          item.light.intensity = item.intensity;
+        });
+        sc._origLights = null;
+      }
+    }
 
     if (isDay) {
       // 保存原值
